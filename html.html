@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浪漫的圣诞树 | Merry Christmas ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(45deg, #0a0a2a, #1a0033, #2d001a);
+            color: white;
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .snow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            margin-bottom: 40px;
+            animation: fadeIn 2s ease-in-out;
+        }
+        
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff3366, #ff9966, #ffcc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 51, 102, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.5em;
+            color: #ffccff;
+            margin-bottom: 20px;
+        }
+        
+        .heart-decoration {
+            color: #ff3366;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        .tree-container {
+            position: relative;
+            display: inline-block;
+            margin: 40px auto;
+            transform-origin: center top;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .tree {
+            position: relative;
+        }
+        
+        .tree-layer {
+            width: 0;
+            height: 0;
+            border-left: 75px solid transparent;
+            border-right: 75px solid transparent;
+            border-bottom: 100px solid #0a5c36;
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        .tree-layer:nth-child(2) {
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-bottom: 130px solid #0b6b3e;
+            top: -50px;
+        }
+        
+        .tree-layer:nth-child(3) {
+            border-left: 125px solid transparent;
+            border-right: 125px solid transparent;
+            border-bottom: 160px solid #0a7a46;
+            top: -150px;
+        }
+        
+        .tree-trunk {
+            width: 40px;
+            height: 80px;
+            background: linear-gradient(to right, #8B4513, #A0522D, #8B4513);
+            margin: -140px auto 0;
+            position: relative;
+            z-index: -1;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .star {
+            position: absolute;
+            top: -180px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: gold;
+            font-size: 60px;
+            animation: spin 4s linear infinite;
+            text-shadow: 0 0 20px gold;
+            z-index: 10;
+        }
+        
+        /* 装饰品 */
+        .ornament {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            animation: twinkle 1.5s infinite alternate;
+            cursor: pointer;
+        }
+        
+        /* 爱心装饰 */
+        .heart-ornament {
+            position: absolute;
+            color: #ff3366;
+            font-size: 20px;
+            animation: floatHeart 3s ease-in-out infinite;
+            cursor: pointer;
+        }
+        
+        .lights {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .light {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: lightTwinkle 1s infinite alternate;
+        }
+        
+        .messages {
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            display: inline-block;
+            max-width: 800px;
+        }
+        
+        .message {
+            font-size: 1.8em;
+            margin: 20px 0;
+            line-height: 1.6;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .romantic-text {
+            color: #ff99cc;
+            font-weight: bold;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .controls {
+            margin-top: 30px;
+            padding: 20px;
+        }
+        
+        button {
+            background: linear-gradient(45deg, #ff3366, #ff9966);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+        }
+        
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 51, 102, 0.6);
+        }
+        
+        .footer {
+            margin-top: 50px;
+            color: #aaa;
+            font-size: 0.9em;
+        }
+        
+        /* 动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes spin {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            100% { transform: translateX(-50%) rotate(360deg); }
+        }
+        
+        @keyframes twinkle {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes lightTwinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px #ff99cc; }
+            100% { text-shadow: 0 0 20px #ff3366, 0 0 30px #ff3366; }
+        }
+        
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .tree-layer { transform: scale(0.8); }
+            .message { font-size: 1.4em; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 雪花背景 -->
+    <div class="snow" id="snow"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🎄 浪漫的圣诞树 🎄</h1>
+            <div class="subtitle">
+                愿这个圣诞充满爱与温暖 
+                <span class="heart-decoration">❤️</span>
+            </div>
+        </div>
+        
+        <!-- 圣诞树 -->
+        <div class="tree-container">
+            <div class="star">★</div>
+            
+            <div class="tree">
+                <div class="tree-layer"></div>
+                <div class="tree-layer"></div>
+                <div class="tree-layer"></div>
+                <div class="tree-trunk"></div>
+            </div>
+            
+            <!-- 彩灯 -->
+            <div class="lights" id="lights"></div>
+            
+            <!-- 装饰品容器 -->
+            <div id="ornaments"></div>
+            <div id="hearts"></div>
+        </div>
+        
+        <!-- 浪漫寄语 -->
+        <div class="messages">
+            <div class="message">
+                在这个<span class="romantic-text">浪漫的圣诞夜</span>，<br>
+                愿我们的爱如这棵圣诞树般，<br>
+                <span class="romantic-text">永远闪耀，永远常青</span>。
+            </div>
+            <div class="message">
+                每一颗闪烁的彩灯，<br>
+                都是我想对你说的<span class="romantic-text">"我爱你"</span>。
+            </div>
+            <div class="message">
+                愿圣诞的钟声，<br>
+                为我们带来<span class="romantic-text">永恒的幸福</span>与<span class="romantic-text">甜蜜的回忆</span>。
+            </div>
+        </div>
+        
+        <!-- 控制按钮 -->
+        <div class="controls">
+            <button onclick="addMoreLights()">✨ 更多彩灯</button>
+            <button onclick="addHearts()">💖 添加爱心</button>
+            <button onclick="changeTreeColor()">🎨 变换颜色</button>
+            <button onclick="showSpecialMessage()">💌 特别祝福</button>
+        </div>
+        
+        <div class="footer">
+            Made with ❤️ for Christmas 2024 | 圣诞快乐！
+        </div>
+    </div>
+
+    <script>
+        // 创建雪花
+        function createSnow() {
+            const snowContainer = document.getElementById('snow');
+            for (let i = 0; i < 100; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.style.position = 'absolute';
+                snowflake.style.width = Math.random() * 10 + 5 + 'px';
+                snowflake.style.height = snowflake.style.width;
+                snowflake.style.background = 'white';
+                snowflake.style.borderRadius = '50%';
+                snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+                snowflake.style.left = Math.random() * 100 + 'vw';
+                snowflake.style.top = '-20px';
+                snowflake.style.animation = `fall ${Math.random() * 5 + 5}s linear infinite`;
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowContainer.appendChild(snowflake);
+            }
+            
+            // 添加CSS动画
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fall {
+                    to {
+                        transform: translateY(100vh) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // 创建彩灯
+        function createLights() {
+            const lightsContainer = document.getElementById('lights');
+            const colors = ['#ff3366', '#ff9966', '#ffcc00', '#33cc33', '#3366ff', '#9966ff'];
+            
+            // 彩灯位置（在三角形上）
+            const positions = [
+                // 第一层
+                {x: 50, y: 30}, {x: 40, y: 40}, {x: 60, y: 40},
+                {x: 35, y: 50}, {x: 50, y: 50}, {x: 65, y: 50},
+                // 第二层
+                {x: 45, y: 70}, {x: 55, y: 70}, {x: 40, y: 85}, {x: 60, y: 85},
+                // 第三层
+                {x: 35, y: 110}, {x: 50, y: 110}, {x: 65, y: 110},
+                {x: 30, y: 125}, {x: 45, y: 125}, {x: 60, y: 125}, {x: 75, y: 125}
+            ];
+            
+            positions.forEach(pos => {
+                const light = document.createElement('div');
+                light.className = 'light';
+                light.style.left = pos.x + '%';
+                light.style.top = pos.y + '%';
+                light.style.background = colors[Math.floor(Math.random() * colors.length)];
+                light.style.animationDelay = Math.random() + 's';
+                lightsContainer.appendChild(light);
+            });
+        }
+        
+        // 创建装饰品
+        function createOrnaments() {
+            const ornamentsContainer = document.getElementById('ornaments');
+            const colors = ['#ff3366', '#ffcc00', '#3366ff', '#ff33cc', '#33cc33', '#ff9966'];
+            
+            // 装饰品位置
+            const positions = [
+                {x: 45, y: 60}, {x: 55, y: 60},
+                {x: 40, y: 95}, {x: 60, y: 95},
+                {x: 35, y: 135}, {x: 65, y: 135},
+                {x: 50, y: 150}
+            ];
+            
+            positions.forEach(pos => {
+                const ornament = document.createElement('div');
+                ornament.className = 'ornament';
+                ornament.style.left = pos.x + '%';
+                ornament.style.top = pos.y + '%';
+                ornament.style.background = colors[Math.floor(Math.random() * colors.length)];
+                ornament.style.boxShadow = `0 0 10px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                ornament.style.animationDelay = Math.random() + 's';
+                
+                // 点击效果
+                ornament.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.5)';
+                    this.style.boxShadow = '0 0 20px gold';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                        this.style.boxShadow = '';
+                    }, 500);
+                    
+                    // 播放声音（如果允许）
+                    playSound('click');
+                });
+                
+                ornamentsContainer.appendChild(ornament);
+            });
+        }
+        
+        // 添加更多彩灯
+        function addMoreLights() {
+            const lightsContainer = document.getElementById('lights');
+            const colors = ['#ff3366', '#ff9966', '#ffcc00', '#33cc33', '#3366ff', '#9966ff'];
+            
+            for (let i = 0; i < 10; i++) {
+                const light = document.createElement('div');
+                light.className = 'light';
+                light.style.left = Math.random() * 80 + 10 + '%';
+                light.style.top = Math.random() * 150 + 30 + '%';
+                light.style.background = colors[Math.floor(Math.random() * colors.length)];
+                light.style.animationDelay = Math.random() + 's';
+                lightsContainer.appendChild(light);
+            }
+            
+            showMessage('✨ 添加了更多闪烁的彩灯！');
+        }
+        
+        // 添加爱心
+        function addHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartTypes = ['❤️', '💖', '💗', '💓', '💕'];
+            
+            for (let i = 0; i < 5; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-ornament';
+                heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+                heart.style.left = Math.random() * 80 + 10 + '%';
+                heart.style.top = Math.random() * 150 + 30 + '%';
+                heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+                heart.style.animationDelay = Math.random() + 's';
+                
+                heart.addEventListener('click', function() {
+                    this.style.fontSize = '30px';
+                    this.style.color = '#ff3366';
+                    setTimeout(() => {
+                        this.remove();
+                        createFloatingHeart(this.style.left, this.style.top);
+                    }, 300);
+                });
+                
+                heartsContainer.appendChild(heart);
+            }
+            
+            showMessage('💖 添加了浪漫的爱心！点击爱心有惊喜哦~');
+        }
+        
+        // 创建飘出的爱心
+        function createFloatingHeart(left, top) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = left;
+            heart.style.top = top;
+            heart.style.fontSize = '25px';
+            heart.style.color = '#ff3366';
+            heart.style.zIndex = '1000';
+            heart.style.pointerEvents = 'none';
+            heart.style.transition = 'all 2s ease-out';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.style.transform = 'translateY(-100px)';
+                heart.style.opacity = '0';
+            }, 10);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+        }
+        
+        // 变换树颜色
+        function changeTreeColor() {
+            const layers = document.querySelectorAll('.tree-layer');
+            const colors = [
+                ['#0a5c36', '#0b6b3e', '#0a7a46'],  // 经典绿
+                ['#2d001a', '#4d0026', '#660033'],  // 浪漫紫红
+                ['#00334d', '#004d66', '#006680'],  // 蓝色
+                ['#663300', '#804d00', '#996600'],  // 金色
+                ['#5c0a5c', '#6b0b6b', '#7a0a7a']   // 紫色
+            ];
+            
+            const colorSet = colors[Math.floor(Math.random() * colors.length)];
+            
+            layers.forEach((layer, index) => {
+                layer.style.borderBottomColor = colorSet[index];
+                layer.style.transition = 'border-color 1s ease';
+            });
+            
+            showMessage('🎨 圣诞树换上了新装！');
+        }
+        
+        // 显示特别祝福
+        function showSpecialMessage() {
+            const messages = document.querySelector('.messages');
+            const specialMessages = [
+                "愿我们的爱情如圣诞树般常青，如彩灯般璀璨！",
+                "你是我最想要的圣诞礼物，永远都是！",
+                "在这个浪漫的夜晚，我只想和你一起度过。",
+                "愿每个圣诞都有你在我身边，我爱你！",
+                "你让我的世界充满了魔法和奇迹，圣诞快乐！"
+            ];
+            
+            const randomMessage = specialMessages[Math.floor(Math.random() * specialMessages.length)];
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message';
+            messageDiv.innerHTML = `<span class="romantic-text">"${randomMessage}"</span>`;
+            messageDiv.style.animation = 'fadeIn 1s ease-in-out';
+            
+            messages.appendChild(messageDiv);
+            
+            // 自动滚动到新消息
+            messageDiv.scrollIntoView({ behavior: 'smooth' });
+            
+            // 添加一些飘落的心形
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    createFloatingHeart(
+                        Math.random() * 80 + 10 + '%',
+                        '100%'
+                    );
+                }, i * 200);
+            }
+        }
+        
+        // 显示临时消息
+        function showMessage(text) {
+            const msg = document.createElement('div');
+            msg.textContent = text;
+            msg.style.position = 'fixed';
+            msg.style.bottom = '20px';
+            msg.style.left = '50%';
+            msg.style.transform = 'translateX(-50%)';
+            msg.style.background = 'rgba(255, 51, 102, 0.9)';
+            msg.style.color = 'white';
+            msg.style.padding = '10px 20px';
+            msg.style.borderRadius = '20px';
+            msg.style.zIndex = '1000';
+            msg.style.animation = 'fadeIn 0.5s ease-in-out';
+            
+            document.body.appendChild(msg);
+            
+            setTimeout(() => {
+                msg.style.animation = 'fadeIn 0.5s ease-in-out reverse';
+                setTimeout(() => msg.remove(), 500);
+            }, 2000);
+        }
+        
+        // 播放声音
+        function playSound(type) {
+            // 这里可以添加声音效果
+            // 实际使用时可以添加音频文件
+            console.log(`播放 ${type} 声音`);
+        }
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            createSnow();
+            createLights();
+            createOrnaments();
+            
+            // 添加一些初始爱心
+            setTimeout(addHearts, 1000);
+            
+            // 自动变换颜色
+            setInterval(changeTreeColor, 10000);
+            
+            // 添加键盘控制
+            document.addEventListener('keydown', function(e) {
+                if (e.key === ' ') {
+                    addMoreLights();
+                } else if (e.key === 'h') {
+                    addHearts();
+                } else if (e.key === 'c') {
+                    changeTreeColor();
+                }
+            });
+        });
+        
+        // 添加一些初始动画
+        setTimeout(() => {
+            document.querySelector('.tree-container').style.animation = 'float 3s ease-in-out infinite';
+        }, 1000);
+    </script>
+</body>
+</html>
